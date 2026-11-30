@@ -1,0 +1,14 @@
+{
+  "name": "trading-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first paper trading lab: one engine, one cost model, every trade fully itemised.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node run.js",
+    "dev": "node run.js",
+    "test": "node --test tests/",
+    "check": "node --check engine/costs.js && node --check engine/db.js && node --check engine/engine.js && node --check engine/strategy.js && node --check engine/auto.js && node --check engine/feed.js"
+  }
+}
