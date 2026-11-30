@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trading Lab — Paper</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>Trading Lab</h1>
+  <span class="badge" id="feedBadge">…</span>
+  <span class="badge" id="autoBadge">…</span>
+  <span class="spacer"></span>
+  <button id="refreshBtn" class="ghost">↻</button>
+</header>
+
+<main>
+  <!-- ============ LEFT: control ============ -->
+  <section class="col control">
+    <div class="card">
+      <h2>معامله دستی</h2>
+      <label>نماد <input id="symbol" value="BTCUSDT" list="symbols"></label>
+      <datalist id="symbols"></datalist>
+      <div class="row">
+        <button id="buyBtn" class="buy">BUY</button>
+        <button id="sellBtn" class="sell">SELL</button>
+      </div>
+      <div class="row">
+        <label class="tight">حجم (USDT) <input id="notional" type="number" value="100" step="10"></label>
+        <label class="tight">اهرم <input id="leverage" type="number" value="1" step="1" min="1"></label>
+      </div>
+      <div class="row">
+        <label class="tight">SL <input id="sl" type="number" placeholder="—"></label>
+        <label class="tight">TP <input id="tp" type="number" placeholder="—"></label>
+      </div>
+      <label>نوع سفارش
+        <select id="orderType"><option value="market">Market</option><option value="limit">Limit</option></select>
+      </label>
+      <p class="hint" id="manualHint">—</p>
+    </div>
+
+    <div class="card">
+      <h2>اتوترید</h2>
+      <div class="row">
+        <button id="autoStart" class="buy">START</button>
+        <button id="autoStop" class="sell">STOP</button>
+      </div>
+      <div class="row">
+        <label class="tight">حجم <input id="pOrderMargin" type="number" value="40" step="5"></label>
+        <label class="tight">اهرم <input id="pLeverage" type="number" value="5" step="1"></label>
+      </div>
+      <div class="row">
+        <label class="tight">حد ضرر روزانه % <input id="pDailyLoss" type="number" value="3" step="0.5"></label>
+        <label class="tight">حداکثر پوزیشن <input id="pMaxPos" type="number" value="3" step="1"></label>
+      </div>
+      <button id="autoApply" class="ghost wide">اعمال پارامترها</button>
+      <p class="hint" id="autoHint">—</p>
+    </div>
+
+    <div class="card danger">
+      <button id="panicBtn" class="sell wide">بستن فوری همه (Panic)</button>
+      <button id="resetBtn" class="ghost wide">Reset حساب</button>
+    </div>
+  </section>
+
+  <!-- ============ CENTER: charts ============ -->
+  <section class="col center">
+    <div class="card">
+      <h2>Equity</h2>
+      <canvas id="equityChart" height="150"></canvas>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="card">
+      <h2>تفکیک هزینه <span class="dim">(همه معاملات)</span></h2>
+      <canvas id="costChart" height="120"></canvas>
+      <table class="mini" id="costTable"></table>
+    </div>
+
+    <div class="card">
+      <h2>نمودار هزینه‌ها در هر معامله</h2>
+      <canvas id="tradeBars" height="130"></canvas>
+      <p class="hint">سبز = سود خالص، قرمز = ضرر خالص. ارتفاع کل، gross است و فاصله تا خط صفر همان هزینه‌هاست.</p>
+    </div>
+
+    <div class="card">
+      <h2>مقایسه اتو و دستی</h2>
+      <table class="mini" id="compareTable"></table>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT: positions + history ============ -->
+  <section class="col right">
+    <div class="card">
+      <h2>پوزیشن‌های باز <span class="dim" id="posCount"></span></h2>
+      <div class="table-wrap"><table class="grid" id="posTable">
+        <thead><tr>
+          <th>نماد</th><th>جهت</th><th>ورود</th><th>مارک</th>
+          <th>gross</th><th>هزینه</th><th>net</th><th>منبع</th><th>سن</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="empty" id="posEmpty">هیچ پوزیشنی باز نیست.</p>
+    </div>
+
+    <div class="card">
+      <h2>تاریخچه
+        <select id="sourceFilter" class="inline">
+          <option value="all">همه</option>
+          <option value="auto">اتو</option>
+          <option value="manual">دستی</option>
+        </select>
+      </h2>
+      <div class="table-wrap"><table class="grid" id="histTable">
+        <thead><tr>
+          <th>زمان</th><th>نماد</th><th>جهت</th><th>net</th><th>علت</th><th>منبع</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="empty" id="histEmpty">هنوز معامله‌ای بسته نشده.</p>
+    </div>
+  </section>
+</main>
+
+<!-- drill-down modal -->
+<dialog id="drill">
+  <form method="dialog" class="drill-head">
+    <h2 id="drillTitle">—</h2>
+    <button class="ghost">✕</button>
+  </form>
+  <div id="drillBody"></div>
+</dialog>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
